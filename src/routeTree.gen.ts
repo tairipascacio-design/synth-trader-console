@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as DropletRouteImport } from './routes/droplet'
+import { Route as HyperliquidRouteImport } from './routes/hyperliquid'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedConfiguracionRouteImport } from './routes/_authenticated/configuracion'
 import { Route as AuthenticatedOperacionesRouteImport } from './routes/_authenticated/operaciones'
@@ -31,6 +32,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const DropletRoute = DropletRouteImport.update({
   id: '/droplet',
   path: '/droplet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HyperliquidRoute = HyperliquidRouteImport.update({
+  id: '/hyperliquid',
+  path: '/hyperliquid',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -69,6 +75,7 @@ const ApiPublicEngineSyncRoute = ApiPublicEngineSyncRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/droplet': typeof DropletRoute
+  '/hyperliquid': typeof HyperliquidRoute
   '/reset-password': typeof ResetPasswordRoute
   '/configuracion': typeof AuthenticatedConfiguracionRoute
   '/operaciones': typeof AuthenticatedOperacionesRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/droplet': typeof DropletRoute
+  '/hyperliquid': typeof HyperliquidRoute
   '/reset-password': typeof ResetPasswordRoute
   '/configuracion': typeof AuthenticatedConfiguracionRoute
   '/operaciones': typeof AuthenticatedOperacionesRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/droplet': typeof DropletRoute
+  '/hyperliquid': typeof HyperliquidRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/configuracion': typeof AuthenticatedConfiguracionRoute
   '/_authenticated/operaciones': typeof AuthenticatedOperacionesRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/droplet'
+    | '/hyperliquid'
     | '/reset-password'
     | '/configuracion'
     | '/operaciones'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/droplet'
+    | '/hyperliquid'
     | '/reset-password'
     | '/configuracion'
     | '/operaciones'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/droplet'
+    | '/hyperliquid'
     | '/reset-password'
     | '/_authenticated/configuracion'
     | '/_authenticated/operaciones'
@@ -136,6 +148,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   DropletRoute: typeof DropletRoute
+  HyperliquidRoute: typeof HyperliquidRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicEngineSyncRoute: typeof ApiPublicEngineSyncRoute
 }
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/droplet'
       fullPath: '/droplet'
       preLoaderRoute: typeof DropletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hyperliquid': {
+      id: '/hyperliquid'
+      path: '/hyperliquid'
+      fullPath: '/hyperliquid'
+      preLoaderRoute: typeof HyperliquidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -229,6 +249,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   DropletRoute: DropletRoute,
+  HyperliquidRoute: HyperliquidRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicEngineSyncRoute: ApiPublicEngineSyncRoute,
 }

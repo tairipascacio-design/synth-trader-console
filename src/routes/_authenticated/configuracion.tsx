@@ -38,7 +38,7 @@ function set<T>(o: T, p: Path, v: unknown): T {
 }
 
 const NUM_FIELDS: [string, Path, string?][] = [
-  ["Capital de referencia (USDT)", "capital.reference"],
+  ["Capital de referencia (USDC)", "capital.reference"],
   ["Riesgo por operación (%)", "capital.riskPerTradePct"],
   ["Máx. posiciones simultáneas", "capital.maxPositions"],
   ["Apalancamiento (x)", "capital.leverage", "No aumenta el riesgo autorizado: solo reduce el margen usado."],
@@ -52,7 +52,7 @@ const NUM_FIELDS: [string, Path, string?][] = [
   ["Comisión estimada (%)", "capital.feePct"],
 ];
 const FILTER_FIELDS: [string, Path][] = [
-  ["Volumen 24h mínimo (USDT)", "filters.minQuoteVolume24h"],
+  ["Volumen 24h mínimo (USDC)", "filters.minQuoteVolume24h"],
   ["Spread máximo (%)", "filters.maxSpreadPct"],
   ["ATR mínimo (%)", "filters.minAtrPct"],
   ["ATR máximo (%)", "filters.maxAtrPct"],
@@ -136,18 +136,18 @@ function Config() {
             <div className="flex gap-2">
               {(["live"] as const).map((m) => (
                 <Button key={m} size="sm" variant={cfg.mode === m ? "default" : "outline"} onClick={() => setCfg({ ...cfg, mode: m })}>
-                  Real (Binance en vivo)
+                  Hyperliquid Perps
                 </Button>
               ))}
             </div>
             {cfg.mode === "live" && (
               <p className="text-xs text-destructive">
-                El modo real solo se activa si el servidor tiene ENABLE_LIVE_TRADING=true y todas las verificaciones previas son correctas.
+                El bot no opera todavía. Ninguna bandera desbloquea órdenes sin ejecución protegida y conciliación verificadas.
               </p>
             )}
-            {(["spot", "futures"] as const).map((m) => (
+            {(["futures"] as const).map((m) => (
               <label key={m} className="flex items-center justify-between py-1">
-                <span className="text-sm">{m === "spot" ? "Spot" : "USDⓈ-M Futures"}</span>
+                <span className="text-sm">Perpetuos · USDC</span>
                 <Switch
                   checked={cfg.markets.includes(m)}
                   onCheckedChange={(v) => setCfg({ ...cfg, markets: v ? [...new Set([...cfg.markets, m])] : cfg.markets.filter((x) => x !== m) })}

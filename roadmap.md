@@ -1,12 +1,14 @@
 # GHOST//SWEEP roadmap
+- [ ] Add Hyperliquid Perps live markets, public account reads and API Wallet authorization verification; replace active Binance presentation and deployment instructions
+- [ ] Verify Hyperliquid browser flow, rules and independent-engine safety tests
 - [x] Replace console Droplet-only login with enabled Google OAuth; tests and authenticated session navigation/sign-out passed; fresh Google consent flow remains unverified
 - [x] Personalize installation for 167.99.38.30 and tairipascacio-design/synth-trader-console; local API and navigation tests passed; actual Droplet verification remains pending
-- [ ] Droplet operational API and persistence; Google console sign-in is allowed through Cloud, no browser exchange traffic; remote API connection waits for server access
+- [ ] Actual server deployment and Google OAuth on independent hosting — blocked by server access and OAuth domain configuration
 - [ ] Verify local health, authentication and restart recovery; actual Droplet deployment waits for server access
 - [x] Cloud schema (config, radar, orders, positions, fills, events, engine status, commands)
 - [x] Engine ingest/sync API (shared-secret HMAC) at /api/public/engine/sync
 - [x] Cyberpunk dashboard: panel, radar, operaciones, configuración (+ login, emergency stop)
-- [ ] Node engine in /engine — DONE: types, config, log, latency, math, journal. TODO: Binance adapter (REST/WS multiplexed, user stream), strategies A-D, decision 0-100, sizing, risk guard, executor (clientOrderId idempotency), positions, reconciliation, console sync, health/admin server, tests
+- [ ] Hyperliquid autonomous execution, protective orders, idempotency and reconciliation — real trading must remain blocked until implemented and verified
 - [ ] Deploy kit: PM2, Nginx, HTTPS, UFW, logrotate, .env.example, procedures — Droplet tab in console with ordered exact commands (done); engine files pending
 - [x] ENGINE_TOKEN no longer required: independent console uses only the same-origin Droplet API
 - [ ] Final 1:1 check against the attached spec

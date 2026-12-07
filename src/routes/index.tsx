@@ -60,6 +60,7 @@ function Login() {
           </Button>
         </div>
         <div className="mt-4 flex flex-col gap-3 text-center text-xs text-primary">
+          <Link to="/hyperliquid">Hyperliquid Perps · Wallet y mercados</Link>
           <Link to="/droplet">Instalación del Droplet · Termux y SSH</Link>
         </div>
       </div>

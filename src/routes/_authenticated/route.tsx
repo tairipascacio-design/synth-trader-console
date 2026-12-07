@@ -27,6 +27,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 const NAV = [
   { to: "/panel", label: "Panel" },
+  { to: "/hyperliquid", label: "Hyperliquid" },
   { to: "/radar", label: "Radar" },
   { to: "/operaciones", label: "Operaciones" },
   { to: "/configuracion", label: "Configuración" },
@@ -68,7 +69,7 @@ function Shell() {
           <span className="text-xl font-bold tracking-tight text-primary">
             GHOST<span className="text-accent">//</span>SWEEP
           </span>
-          <nav className="flex gap-1">
+          <nav className="flex flex-wrap gap-1">
             {NAV.map((n) => (
               <Link
                 key={n.to}
@@ -89,7 +90,7 @@ function Shell() {
             <span
               className="rounded border border-destructive px-2 py-0.5 text-destructive"
             >
-              {s.mode === 'live' ? 'BINANCE · LECTURA REAL' : s.mode === 'testnet' ? 'BINANCE · TESTNET' : 'DROPLET · SIN VERIFICAR'}
+              HYPERLIQUID · BOT BLOQUEADO
             </span>
             {s.halted ? (
               <Button size="sm" variant="outline" onClick={() => sendCommand("resume")}>
@@ -106,14 +107,13 @@ function Shell() {
                   <AlertDialogHeader>
                     <AlertDialogTitle>¿Activar parada de emergencia?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      El motor bloqueará nuevas entradas, cancelará órdenes de entrada pendientes y, si eliges cerrar,
-                      cerrará todas las posiciones a mercado.
+                      Pausa el motor local. Esta etapa no cancela órdenes ni cierra posiciones en Hyperliquid.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
                     <AlertDialogAction onClick={() => sendCommand("halt", { closeAll: false })}>Solo bloquear</AlertDialogAction>
-                    <AlertDialogAction onClick={() => sendCommand("halt", { closeAll: true })}>Bloquear y cerrar todo</AlertDialogAction>
+                    <AlertDialogAction disabled>Bloquear y cerrar todo (no disponible)</AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>

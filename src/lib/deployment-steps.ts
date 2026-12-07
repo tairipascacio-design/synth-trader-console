@@ -55,17 +55,17 @@ export const DEPLOYMENT_STEPS: { title: string; cmds: string[]; note?: string }[
       "chmod 600 .env",
       "sed -i 's/^COOKIE_SECURE=.*/COOKIE_SECURE=0/' .env"
     ],
-    "note": "Sin dominio, el acceso recomendado abajo usa un túnel SSH. No pongas claves de Binance: esta etapa no las utiliza y no opera."
+    "note": "Sin dominio, usa el túnel SSH del paso 11. Hyperliquid se consulta desde la consola Web3 sin claves privadas; el bot no opera."
   },
   {
-    "title": "7. Crear tu correo y contraseña",
+    "title": "7. Crear el operador de la API local",
     "cmds": [
-      "read -r -p \"Correo para entrar al bot: \" OPERATOR_EMAIL",
+      "read -r -p \"Correo del operador de la API local: \" OPERATOR_EMAIL",
       "npm run operator -- \"$OPERATOR_EMAIL\"",
       "unset OPERATOR_EMAIL",
       "cd /opt/ghost-sweep"
     ],
-    "note": "Escribe tu correo y elige una contraseña de al menos 8 caracteres cuando se solicite. No existe contraseña predeterminada. El programa actual muestra la contraseña al escribir: hazlo en privado y no compartas capturas."
+    "note": "Esta cuenta protege los ajustes del servicio local; no sustituye Google ni autoriza la wallet. Elige una contraseña de al menos 8 caracteres. El programa la muestra al escribir: hazlo en privado y no compartas capturas."
   },
   {
     "title": "8. Arrancar y conservar tras reinicio",
@@ -102,14 +102,14 @@ export const DEPLOYMENT_STEPS: { title: string; cmds: string[]; note?: string }[
       "pm2 restart ghost-api ghost-console",
       "curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1/api/ghost/health"
     ],
-    "note": "La salud debe devolver ok:true, operatorConfigured:true y trading:false. Esto no prueba Binance ni el reinicio de Ubuntu. Falta comprobar que puedes entrar por el navegador y que los ajustes guardados sobreviven al reinicio."
+    "note": "La salud debe devolver ok:true, operatorConfigured:true y trading:false. Esto no prueba Hyperliquid ni el reinicio de Ubuntu. Falta comprobar que puedes entrar por el navegador y que los ajustes guardados sobreviven al reinicio."
   },
   {
     "title": "11. Abrir desde tu teléfono con túnel SSH",
     "cmds": [
       "ssh -N -L 8081:127.0.0.1:80 root@167.99.38.30"
     ],
-    "note": "Ejecuta este comando en una segunda sesión de Termux y déjala abierta. Abre http://127.0.0.1:8081 en el navegador del mismo teléfono. Entra con el correo y contraseña del paso 7. El teléfono solo muestra la consola; el túnel transporta el acceso cifrado al Droplet. No escribas tu contraseña en http://167.99.38.30: esa dirección no tiene HTTPS."
+    "note": "En una segunda sesión de Termux, deja el túnel abierto y visita http://127.0.0.1:8081/hyperliquid. Consulta una dirección pública o conecta una wallet compatible. Hyperliquid puede recibir peticiones desde el navegador. El acceso de Google en tu servidor requiere configurar y verificar el dominio de OAuth; el paso 7 solo protege la API local. No introduzcas contraseñas en http://167.99.38.30 sin HTTPS."
   },
   {
     "title": "Actualizar después de cambios en GitHub",

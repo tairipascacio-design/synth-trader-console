@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "GHOST//SWEEP — Liquidity Trading Engine" },
-      { name: "description", content: "Autonomous liquidity-sweep trading console for Binance." },
+      { name: "description", content: "Consola Web3 de Hyperliquid Perps y barridas de liquidez." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

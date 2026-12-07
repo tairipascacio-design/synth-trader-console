@@ -1,18 +1,29 @@
-# GHOST//SWEEP — instalación en tu Droplet
+# GHOST//SWEEP — Hyperliquid Perps y servidor propio
 
-## Acceso de la consola con Google
+## Estado y arquitectura
 
-La pantalla de acceso ofrece únicamente «Continuar con Google» y ya no exige una sesión local del Droplet para abrir la consola. Usa la cuenta de Google que tiene el rol de administrador existente; no se conceden permisos de operador a cualquier cuenta nueva. No se crea un perfil adicional.
+La consola conserva Google OAuth y las páginas existentes. `/hyperliquid` permite consultar mercados Perps mainnet, precios medios por WebSocket, valor de cuenta, margen, posiciones, órdenes abiertas y autorizaciones API Wallet. Estas consultas son públicas: no prueban la propiedad de una cuenta ni autorizan cambios. Las peticiones públicas y la conexión de wallet pueden salir del navegador; ya no existe el requisito de tráfico exclusivo del Droplet.
 
-Este cambio solo afecta al acceso de la consola. Las transacciones, registros, señales y posiciones siguen almacenándose en el Droplet. La página de Lovable no conecta automáticamente con la API de tu IP: el acceso de Google no sustituye la autorización independiente del motor ni habilita órdenes. Las instrucciones siguientes instalan el servicio local; su cuenta del paso 7 sigue siendo para la API local, no para el nuevo botón de Google. El Google gestionado está configurado para el alojamiento de Lovable; el acceso Google en una instalación independiente requiere configurar y verificar su integración antes de usarla.
+El servicio local `/api/ghost` mantiene autorización independiente para ajustes y comandos. Google no concede acceso a ese servicio. La instalación independiente conserva TanStack Start, Node/Nitro, PM2 y Nginx. La autorización Google del dominio independiente sigue pendiente de configurar y verificar; la página pública `/hyperliquid` no la requiere.
 
-Servidor indicado: `167.99.38.30`. Repositorio indicado: https://github.com/tairipascacio-design/synth-trader-console
+**No hay despliegue verificado en tu servidor ni trading automático habilitado.** Faltan ejecutor Hyperliquid, órdenes protectoras e idempotencia y conciliación comprobadas. Las banderas de entorno no desbloquean operaciones. Los antiguos adaptadores del exchange centralizado permanecen como código inactivo y no se importan desde el arranque; no forman parte de la nueva conexión Web3.
 
-**Estado:** paquete de instalación, sin despliegue verificado en tu servidor. El servicio inicial ofrece acceso, configuración y almacenamiento local. No inicia el escáner de Binance, no descarga balances y no compra ni vende. Los adaptadores existentes no están conectados al arranque; no inventa datos. Las órdenes están bloqueadas hasta implementar y verificar ejecución, protecciones y conciliación.
+Servidor: `167.99.38.30`. Fuente: https://github.com/tairipascacio-design/synth-trader-console
 
-La consola, API, sesiones y datos operativos viven en el Droplet. Nginx dirige `/api/ghost` al servicio local 8787 y la consola al servidor local 3000. No necesitas claves de Lovable Cloud ni de Binance para esta etapa. PM2 mantiene ambos procesos; no crea el motor.
+## Cuenta principal y API Wallet
 
-Sigue los pasos de uno en uno. No ejecutes el siguiente si falla el anterior. No uses una instalación existente sin respaldar `engine/data` y revisar su configuración de Nginx.
+1. Abre `/hyperliquid` y conecta tu wallet compatible o introduce únicamente la dirección pública de tu cuenta principal o subcuenta.
+2. Para autorizar un agente, abre **Autorizar en Hyperliquid**, que dirige a https://app.hyperliquid.xyz/API. La aprobación se firma en el sitio oficial con la wallet principal.
+3. Introduce en la consola la dirección pública del agente. Actualiza la cuenta para comprobar si figura autorizado y si no ha vencido.
+4. Se guardan solo direcciones públicas en este navegador. **Desconectar** las elimina; no revoca el agente en Hyperliquid. Revócalo desde el sitio oficial si ya no lo necesitas.
+
+La API Wallet firma por la cuenta; no se usa su dirección para consultar saldos. No se solicita ni guarda frase semilla ni clave privada. Aprobar un agente no activa operaciones en este bot. Nunca reutilices un agente revocado: la documentación advierte sobre la eliminación de su estado de nonces. Las lecturas de cuenta cubren Perps estándar del DEX principal; cuentas unificadas/portfolio margin y otros DEX de Perps requieren adaptación adicional. No se muestran saldos multi-red ni se afirma tenerlos integrados.
+
+Documentación oficial: [API Wallets y nonces](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets), [Info Perpetuals](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals), [Exchange y firmas](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint).
+
+## Instalación en Ubuntu desde Termux
+
+Ejecuta en orden; si un comando falla, detente. Respalda `engine/data` antes de modificar una instalación existente. Nginx sirve la consola en el puerto interno 3000 y la API local en 8787. Ninguno queda abierto al público directamente.
 
 ## 1. En Termux: entrar al Droplet
 
@@ -76,18 +87,18 @@ chmod 600 .env
 sed -i 's/^COOKIE_SECURE=.*/COOKIE_SECURE=0/' .env
 ```
 
-Sin dominio, el acceso recomendado abajo usa un túnel SSH. No pongas claves de Binance: esta etapa no las utiliza y no opera.
+Sin dominio, usa el túnel SSH del paso 11. Hyperliquid se consulta desde la consola Web3 sin claves privadas; el bot no opera.
 
-## 7. Crear tu correo y contraseña
+## 7. Crear el operador de la API local
 
 ```bash
-read -r -p "Correo para entrar al bot: " OPERATOR_EMAIL
+read -r -p "Correo del operador de la API local: " OPERATOR_EMAIL
 npm run operator -- "$OPERATOR_EMAIL"
 unset OPERATOR_EMAIL
 cd /opt/ghost-sweep
 ```
 
-Escribe tu correo y elige una contraseña de al menos 8 caracteres cuando se solicite. No existe contraseña predeterminada. El programa actual muestra la contraseña al escribir: hazlo en privado y no compartas capturas.
+Esta cuenta protege los ajustes del servicio local; no sustituye Google ni autoriza la wallet. Elige una contraseña de al menos 8 caracteres. El programa la muestra al escribir: hazlo en privado y no compartas capturas.
 
 ## 8. Arrancar y conservar tras reinicio
 
@@ -127,7 +138,7 @@ pm2 restart ghost-api ghost-console
 curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1/api/ghost/health
 ```
 
-La salud debe devolver ok:true, operatorConfigured:true y trading:false. Esto no prueba Binance ni el reinicio de Ubuntu. Falta comprobar que puedes entrar por el navegador y que los ajustes guardados sobreviven al reinicio.
+La salud debe devolver ok:true, operatorConfigured:true y trading:false. Esto no prueba Hyperliquid ni el reinicio de Ubuntu. Falta comprobar que puedes entrar por el navegador y que los ajustes guardados sobreviven al reinicio.
 
 ## 11. Abrir desde tu teléfono con túnel SSH
 
@@ -135,7 +146,7 @@ La salud debe devolver ok:true, operatorConfigured:true y trading:false. Esto no
 ssh -N -L 8081:127.0.0.1:80 root@167.99.38.30
 ```
 
-Ejecuta este comando en una segunda sesión de Termux y déjala abierta. Abre http://127.0.0.1:8081 en el navegador del mismo teléfono. Entra con el correo y contraseña del paso 7. El teléfono solo muestra la consola; el túnel transporta el acceso cifrado al Droplet. No escribas tu contraseña en http://167.99.38.30: esa dirección no tiene HTTPS.
+En una segunda sesión de Termux, deja el túnel abierto y visita http://127.0.0.1:8081/hyperliquid. Consulta una dirección pública o conecta una wallet compatible. Hyperliquid puede recibir peticiones desde el navegador. El acceso de Google en tu servidor requiere configurar y verificar el dominio de OAuth; el paso 7 solo protege la API local. No introduzcas contraseñas en http://167.99.38.30 sin HTTPS.
 
 ## Actualizar después de cambios en GitHub
 
@@ -166,14 +177,12 @@ pm2 restart ghost-api
 
 Esto reemplaza al operador e invalida las sesiones anteriores. Elige una contraseña nueva y vuelve a entrar.
 
-## HTTPS y acceso público
+## HTTPS y billeteras
 
-El acceso por IP queda sin HTTPS. Usa el túnel SSH para iniciar sesión. Para abrir desde cualquier dispositivo sin Termux, hace falta un dominio apuntando a 167.99.38.30 y configurar HTTPS; no se incluye un comando con un dominio inventado. Después de obtener el certificado hay que cambiar COOKIE_SECURE a 1 y reiniciar ghost-api.
+No necesitas dominio para consultar direcciones públicas por el túnel local. Para usar una wallet desde un navegador externo, utiliza HTTPS o el navegador integrado de una wallet compatible; no todas inyectan su proveedor en el navegador del teléfono. Para HTTPS en tu servidor hace falta un dominio apuntando a 167.99.38.30 y un certificado válido. Después cambia COOKIE_SECURE a 1 y reinicia ghost-api. No se inventa un dominio ni se omite la configuración OAuth requerida para Google en el alojamiento independiente.
 
-## GitHub Actions
+## GitHub Actions y comprobaciones pendientes
 
-El flujo actual ejecuta pruebas del motor; el despliegue automático está desactivado mientras DEPLOY_ENABLED no sea true. Necesita DROPLET_HOST y DROPLET_SSH_KEY configurados en GitHub, y autorizar previamente esa llave en el servidor. No actives despliegue automático hasta probar la instalación manual. Nunca incluyas .env, engine/data ni llaves privadas en GitHub.
+El despliegue automático requiere DEPLOY_ENABLED, DROPLET_HOST y DROPLET_SSH_KEY configurados en GitHub y la llave autorizada en el servidor; no lo actives antes de verificar la instalación manual. Nunca incluyas .env, engine/data ni llaves en GitHub.
 
-## Verificación pendiente
-
-Las pruebas locales cubren salud, contraseña incorrecta, sesión persistente y rechazo de trading; no equivalen a una instalación en DigitalOcean. Comprueba acceso en navegador, guardar y recuperar configuración y reinicio de Ubuntu. No afirmes que Binance funciona basándote en el endpoint de salud: informa modo readonly y trading false deliberadamente.
+Las pruebas locales de la API no equivalen a un despliegue real. Falta verificar servidor, acceso Google en ese dominio, recuperación de datos tras reiniciar Ubuntu y ejecución protegida. No se infiere conexión con Hyperliquid del endpoint de salud local.

@@ -39,7 +39,7 @@ function Ops() {
         <Stat label="Órdenes abiertas" value={openOrders.length} />
         <Stat label="Operaciones cerradas" value={closed.length} />
         <Stat label="Acierto" value={closed.length ? `${fmt((wins / closed.length) * 100, 0)}%` : "—"} />
-        <Stat label="Resultado neto" value={fmt(net)} tone={net >= 0 ? "pos" : "neg"} sub="USDT tras comisiones" />
+        <Stat label="Resultado neto" value={fmt(net)} tone={net >= 0 ? "pos" : "neg"} sub="USDC tras comisiones" />
       </div>
 
       <Section title="Posiciones abiertas">

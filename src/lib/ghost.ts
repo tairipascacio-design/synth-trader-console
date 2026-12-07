@@ -55,7 +55,7 @@ export type EngineStatus = {
   halted?: boolean;
   haltReason?: string | null;
   entriesBlocked?: string[];
-  binance?: { rest?: string; spot?: string; futures?: string; timeOffsetMs?: number; ip?: string; checks?: Record<string, boolean> };
+  exchange?: { rest?: string; perps?: string; checks?: Record<string, boolean> };
   ws?: { connected: boolean; streams: number; lastMsgAgoMs: number; reconnects: number }[];
   latency?: Record<string, { p50: number; p95: number; last: number }>;
   account?: { equity: number; balance: number; marginUsed: number; available: number; exposure: number; dailyPnl: number; unrealizedPnl: number; simulated: boolean };
