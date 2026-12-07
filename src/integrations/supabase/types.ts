@@ -16,21 +16,22 @@ export type Database = {
     Tables: {
       bot_config: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           id: number
           updated_at: string
           updated_by: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
-          config: Json
+          config: NonNullable<Json>
           id?: number
           updated_at?: string
           updated_by?: string | null
           version?: number
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           id?: number
           updated_at?: string
           updated_by?: string | null
@@ -47,6 +48,7 @@ export type Database = {
           id: number
           payload: Json | null
         }
+        ComputedFields: never
         Insert: {
           acked_at?: string | null
           command: string
@@ -69,17 +71,18 @@ export type Database = {
         Row: {
           heartbeat_at: string | null
           id: number
-          status: Json
+          status: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           heartbeat_at?: string | null
           id?: number
-          status?: Json
+          status?: NonNullable<Json>
         }
         Update: {
           heartbeat_at?: string | null
           id?: number
-          status?: Json
+          status?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -92,6 +95,7 @@ export type Database = {
           message: string
           ts: string
         }
+        ComputedFields: never
         Insert: {
           component: string
           data?: Json | null
@@ -124,6 +128,7 @@ export type Database = {
           symbol: string
           ts: string
         }
+        ComputedFields: never
         Insert: {
           client_order_id?: string | null
           fee?: number
@@ -174,6 +179,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avg_price?: number | null
           client_order_id: string
@@ -239,10 +245,11 @@ export type Database = {
           stop: number
           strategy: string | null
           symbol: string
-          targets: Json
+          targets: NonNullable<Json>
           trail: Json | null
           unrealized_pnl: number | null
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           entry: number
@@ -263,7 +270,7 @@ export type Database = {
           stop: number
           strategy?: string | null
           symbol: string
-          targets?: Json
+          targets?: NonNullable<Json>
           trail?: Json | null
           unrealized_pnl?: number | null
         }
@@ -287,7 +294,7 @@ export type Database = {
           stop?: number
           strategy?: string | null
           symbol?: string
-          targets?: Json
+          targets?: NonNullable<Json>
           trail?: Json | null
           unrealized_pnl?: number | null
         }
@@ -299,11 +306,11 @@ export type Database = {
           change_pct: number | null
           created_at: string
           entry: number | null
-          factors: Json
+          factors: NonNullable<Json>
           id: string
           market: string
           price: number | null
-          reasons: Json
+          reasons: NonNullable<Json>
           rr: number | null
           score: number
           side: string
@@ -311,19 +318,20 @@ export type Database = {
           stop: number | null
           strategy: string
           symbol: string
-          targets: Json
+          targets: NonNullable<Json>
           volume_24h: number | null
         }
+        ComputedFields: never
         Insert: {
           accepted: boolean
           change_pct?: number | null
           created_at?: string
           entry?: number | null
-          factors?: Json
+          factors?: NonNullable<Json>
           id?: string
           market: string
           price?: number | null
-          reasons?: Json
+          reasons?: NonNullable<Json>
           rr?: number | null
           score: number
           side: string
@@ -331,7 +339,7 @@ export type Database = {
           stop?: number | null
           strategy: string
           symbol: string
-          targets?: Json
+          targets?: NonNullable<Json>
           volume_24h?: number | null
         }
         Update: {
@@ -339,11 +347,11 @@ export type Database = {
           change_pct?: number | null
           created_at?: string
           entry?: number | null
-          factors?: Json
+          factors?: NonNullable<Json>
           id?: string
           market?: string
           price?: number | null
-          reasons?: Json
+          reasons?: NonNullable<Json>
           rr?: number | null
           score?: number
           side?: string
@@ -351,7 +359,7 @@ export type Database = {
           stop?: number | null
           strategy?: string
           symbol?: string
-          targets?: Json
+          targets?: NonNullable<Json>
           volume_24h?: number | null
         }
         Relationships: []
@@ -362,6 +370,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
